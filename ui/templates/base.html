@@ -1,13 +1,23 @@
 {% load static %}
+
 <!doctype html>
 <html lang="en-gb">
 <head>
     <meta charset="utf-8">
-    <title>Auth from First Principles</title>
+    <title>{% block title %}Django + Keycloak OIDC Demo{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-{% block content %}{% endblock %}
+    <nav>
+        <a href="/">Home</a>
+        <a href="/oidc/discovery/">Discovery</a>
+        <a href="/oidc/login/">Login with Keycloak</a>
+        <a href="/oidc/me/">Me</a>
+        <a href="/oidc/logout/">Logout</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

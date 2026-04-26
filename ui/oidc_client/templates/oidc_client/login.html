@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}OIDC Login | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 2</p>
+    <h1>Prepare OIDC login request</h1>
+
+    <p>
+        Django has generated a <code>state</code> value and a <code>nonce</code>
+        value and stored both in the local Django session.
+    </p>
+
+    <p>
+        This page deliberately does not redirect automatically. The authorisation
+        request is visible so you can inspect what Django is about to send the
+        browser to.
+    </p>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Generated values</h2>
+
+    <dl class="data-list">
+        <dt>state</dt>
+        <dd><code>{{ state }}</code></dd>
+
+        <dt>nonce</dt>
+        <dd><code>{{ nonce }}</code></dd>
+    </dl>
+</section>
+
+{% if authorisation_url %}
+<section class="card">
+    <h2>Authorisation URL</h2>
+
+    <p>
+        This is the front-channel URL. The browser follows this URL to Keycloak.
+    </p>
+
+    <div class="token-block">{{ authorisation_url }}</div>
+
+    <p>
+        <a href="{{ authorisation_url }}">Continue to Keycloak</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

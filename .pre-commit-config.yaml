@@ -86,3 +86,4 @@ repos:
           - python-dotenv[cli]
           - types-django-filter
           - types-requests
+          - types-PyJWT

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Token Exchange | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 4</p>
+    <h1>Exchange authorisation code for tokens</h1>
+
+    <p>
+        Django now performs a back-channel request to Keycloak's token endpoint.
+        The browser is not involved in this step.
+    </p>
+
+    <p>
+        This is where the short-lived authorisation code is exchanged for an
+        ID token, access token, and related token metadata.
+    </p>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Authorisation code from session</h2>
+
+    <p>
+        This code was received on the callback page and temporarily stored in the
+        local Django session.
+    </p>
+
+    <div class="token-block">{{ code }}</div>
+</section>
+
+{% if token_request_preview_json %}
+<section class="card">
+    <h2>Token request preview</h2>
+
+    <p>
+        Django sends this request shape to Keycloak. The client secret is
+        redacted on this learning page.
+    </p>
+
+    <div class="token-block">{{ token_request_preview_json }}</div>
+</section>
+{% endif %}
+
+{% if token_response %}
+<section class="card">
+    <h2>Token response</h2>
+
+    <p>
+        Keycloak has accepted the code and returned tokens.
+    </p>
+
+    <dl class="data-list">
+        <dt>Has ID token?</dt>
+        <dd><code>{{ token_response.id_token|yesno:"True,False" }}</code></dd>
+
+        <dt>Has access token?</dt>
+        <dd><code>{{ token_response.access_token|yesno:"True,False" }}</code></dd>
+
+        <dt>Token type</dt>
+        <dd><code>{{ token_response.token_type }}</code></dd>
+
+        <dt>Expires in</dt>
+        <dd><code>{{ token_response.expires_in }}</code></dd>
+
+        <dt>Scope</dt>
+        <dd><code>{{ token_response.scope }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Token response fields</h2>
+
+    <dl class="data-list">
+        <dt>Fields returned</dt>
+        <dd><code>{{ token_response_keys }}</code></dd>
+
+        <dt>ID token length</dt>
+        <dd><code>{{ id_token|length }}</code></dd>
+
+        <dt>Access token length</dt>
+        <dd><code>{{ access_token|length }}</code></dd>
+    </dl>
+</section>
+
+
+<section class="card">
+    <h2>Raw token response</h2>
+
+    <p>
+        In a real application you would not display these raw tokens. This demo
+        shows them because the repo is a local learning resource.
+    </p>
+
+    <div class="token-block">{{ token_response_json }}</div>
+</section>
+
+<section class="card">
+    <h2>Next step</h2>
+
+    <p>
+        Django has tokens, but it has not yet trusted the identity. The next step
+        is to validate the ID token signature and claims using JWKS.
+    </p>
+
+    <p>
+        <a href="/oidc/validate-id-token/">Validate ID token</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

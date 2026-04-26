@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}OIDC Discovery | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 1</p>
+    <h1>OIDC discovery</h1>
+
+    <p>
+        Django loads Keycloak's discovery document from
+        <code>/.well-known/openid-configuration</code>.
+    </p>
+
+    <p>
+        Discovery answers: <strong>where are the provider endpoints?</strong>
+    </p>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+</section>
+
+{% if discovery_document %}
+<section class="card">
+    <h2>Discovered endpoints</h2>
+
+    <dl class="data-list">
+        <dt>Issuer</dt>
+        <dd><code>{{ discovery_document.issuer }}</code></dd>
+
+        <dt>Authorisation endpoint</dt>
+        <dd><code>{{ discovery_document.authorization_endpoint }}</code></dd>
+
+        <dt>Token endpoint</dt>
+        <dd><code>{{ discovery_document.token_endpoint }}</code></dd>
+
+        <dt>UserInfo endpoint</dt>
+        <dd><code>{{ discovery_document.userinfo_endpoint }}</code></dd>
+
+        <dt>JWKS URI</dt>
+        <dd><code>{{ discovery_document.jwks_uri }}</code></dd>
+
+        <dt>End session endpoint</dt>
+        <dd><code>{{ discovery_document.end_session_endpoint }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Raw discovery document</h2>
+    <div class="token-block">{{ discovery_document_json }}</div>
+</section>
+
+<section class="card">
+    <h2>Next step</h2>
+
+    <p>
+        Now prepare the OIDC authorisation request.
+    </p>
+
+    <p>
+        <a href="/oidc/login/">Continue to login preparation</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

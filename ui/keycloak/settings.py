@@ -36,6 +36,8 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Custom
+    "oidc_client.apps.OidcClientConfig",
+    "keycloak_demo.apps.KeycloakDemoConfig",
 ]
 
 MIDDLEWARE = [
@@ -145,6 +147,22 @@ if ENABLE_HTTPS_SECURITY:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     USE_X_FORWARDED_HOST = True
+
+
+# keycloak
+KEYCLOAK_EXTERNAL_BASE_URL = os.environ["KEYCLOAK_EXTERNAL_BASE_URL"].rstrip("/")
+KEYCLOAK_INTERNAL_BASE_URL = os.environ["KEYCLOAK_INTERNAL_BASE_URL"].rstrip("/")
+KEYCLOAK_REALM = os.environ["KEYCLOAK_REALM"]
+
+OIDC_CLIENT_ID = os.environ["OIDC_CLIENT_ID"]
+OIDC_CLIENT_SECRET = os.environ["OIDC_CLIENT_SECRET"]
+OIDC_REDIRECT_URI = os.environ["OIDC_REDIRECT_URI"]
+OIDC_SCOPES = os.environ["OIDC_SCOPES"]
+
+OIDC_DISCOVERY_URL = f"{KEYCLOAK_INTERNAL_BASE_URL}/realms/{KEYCLOAK_REALM}/.well-known/openid-configuration"
+
+OIDC_EXPECTED_ISSUER = f"{KEYCLOAK_EXTERNAL_BASE_URL}/realms/{KEYCLOAK_REALM}"
+# END KEYCLOAK
 
 
 # REST Framework configuration
