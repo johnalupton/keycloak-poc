@@ -1,0 +1,77 @@
+[tool.poetry]
+name = "ui"
+version = "0.1.0"
+description = "Keycloak POC - UI"
+readme = "README.md"
+package-mode = false
+packages = [{ include = "keycloak" }]
+
+[build-system]
+requires = ["poetry-core>=2.3.4,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+django = "^6.0.3"
+djangorestframework = "^3.16.1"
+django-stubs = "^5.2.9"
+python-dotenv = "^1.2.1"
+django-cors-headers = "^4.9.0"
+psycopg = { extras = ["binary"], version = "^3.3.3" }
+whitenoise = "^6.11.0"
+gunicorn = "^25.1.0"
+pyyaml = "^6.0.3"
+django-filter = "^25.2"
+drf-spectacular = "^0.29.0"
+
+
+[tool.poetry.group.dev.dependencies]
+dotenv = "^0.9.9"
+python-dotenv = { extras = ["cli"], version = "^1.2.1" }
+pytest = "^9.0.2"
+pytest-cov = "^7.0.0"
+pytest-django = "^4.12.0"
+djangorestframework-stubs = "^3.16.8"
+
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+python_files = ["test_*.py", "*_test.py"]
+testpaths = ["tests"]
+addopts = "--cov=. --cov-report=html --cov-report=term-missing"
+
+
+[tool.coverage.run]
+omit = [
+  "*/migrations/*",
+  "*/tests/*",
+  "*/test_*.py",
+  "*/__pycache__/*",
+  "*/manage.py",
+  "*/wsgi.py",
+  "*/asgi.py",
+]
+
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+disallow_untyped_calls = true
+no_implicit_optional = true
+strict_equality = true
+exclude = [
+  "tests/",
+  ".venv/",
+  "__pycache__/",
+  "migrations/",
+  ".mypy_cache/",
+  ".pytest_cache/",
+]
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+mypy_path = ["$MYPY_CONFIG_FILE_DIR/../typings", "ui"]
+
+[tool.django-stubs]
+django_settings_module = "keycloak.settings"

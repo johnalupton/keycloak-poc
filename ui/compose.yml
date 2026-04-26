@@ -1,0 +1,49 @@
+name: keycloak
+
+services:
+  web:
+    build: .
+    working_dir: /usr/src
+    volumes:
+      - .:/usr/src
+    ports:
+      - 28000:28000
+    env_file:
+      - .env.dev
+    healthcheck:
+      test: [ "CMD", "wget", "-O", "-", "http://localhost:28000/health/" ]
+      interval: 120s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+      - 25055:80
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False" # pragma: allowlist secret
+    volumes:
+      - ./pgadmin/pgpass:/pgpass
+      - ./pgadmin/servers.json:/pgadmin4/servers.json
+      - pgadmin_tmp:/home/tmp
+    healthcheck:
+      test: [ "CMD", "wget", "-O", "-", "http://localhost:80/misc/ping" ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  pgadmin_tmp:

@@ -1,0 +1,88 @@
+repos:
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        exclude: (^\.mypy_cache/)
+        args: ["--baseline", ".secrets.baseline"]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-json
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+      - id: debug-statements
+  - repo: https://github.com/pycqa/isort
+    rev: 9.0.0a3
+    hooks:
+      - id: isort
+
+  - repo: https://github.com/psf/black
+    rev: 26.3.1
+    hooks:
+      - id: black
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        exclude: (migrations|tests)/
+        additional_dependencies:
+          - flake8-bugbear
+          - flake8-annotations
+          - flake8-django
+          - flake8-print
+
+  - repo: https://github.com/jsh9/pydoclint
+    rev: 0.8.3
+    hooks:
+      - id: pydoclint
+        exclude: (^|/)(\.venv|tests|__pycache__|migrations|\.mypy_cache|\.pytest_cache)(/|$)
+        args:
+          - --style=sphinx
+          - --check-style-mismatch=True
+          - --skip-checking-short-docstrings=False
+          - --arg-type-hints-in-docstring=True
+          - --check-arg-order=True
+          - --check-return-types=True
+          - --check-yield-types=True
+          - --allow-init-docstring=True
+          - --check-class-attributes=False
+          - --baseline=pydoclint-baseline.txt
+
+  - repo: https://github.com/sphinx-contrib/sphinx-lint
+    rev: v1.0.2
+    hooks:
+      - id: sphinx-lint
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.20.2
+    hooks:
+      - id: mypy
+        name: mypy-ui
+        entry: bash -lc 'poetry run dotenv -f ./ui/.env.util run mypy --config-file ui/pyproject.toml ui/'
+        additional_dependencies:
+          - Django
+          - django-cors-headers
+          - django-filter
+          - django-stubs[compatible-mypy]
+          - djangorestframework
+          - djangorestframework-stubs
+          - dotenv
+          - drf-spectacular
+          - psycopg[binary]
+          - python-dotenv[cli]
+          - types-django-filter
+          - types-requests

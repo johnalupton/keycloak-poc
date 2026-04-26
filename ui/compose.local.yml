@@ -1,0 +1,21 @@
+services:
+  web:
+    depends_on:
+      db:
+        condition: service_healthy
+      pgadmin:
+        condition: service_healthy
+  db:
+    image: postgres:17
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    env_file:
+      - .env.dev
+    restart: unless-stopped
+    healthcheck:
+      # Checks if the database is ready to accept connections
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s # Check every 5 seconds
+      timeout: 5s # Fail if it takes longer than 5 seconds
+      retries: 5 # Mark unhealthy after 5 failures
+      start_period: 10s # Give it 10s to boot before starting checks (prevents fails on first startup)
