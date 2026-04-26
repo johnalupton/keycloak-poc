@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Me | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 6</p>
+    <h1>Local Django session</h1>
+
+    <p>
+        This page shows the verified OIDC claims stored in Django's local
+        session after successful ID token validation.
+    </p>
+
+    <p>
+        Keycloak authenticated the subject. Django validated the ID token.
+        Django then created its own local session.
+    </p>
+</section>
+
+{% if claims %}
+<section class="card">
+    <h2>Authenticated subject</h2>
+
+    <dl class="data-list">
+        <dt>Subject</dt>
+        <dd><code>{{ claims.sub }}</code></dd>
+
+        <dt>Issuer</dt>
+        <dd><code>{{ claims.iss }}</code></dd>
+
+        <dt>Audience</dt>
+        <dd><code>{{ claims.aud }}</code></dd>
+
+        <dt>Email</dt>
+        <dd><code>{{ claims.email }}</code></dd>
+
+        <dt>Email verified?</dt>
+        <dd><code>{{ claims.email_verified }}</code></dd>
+
+        <dt>Name</dt>
+        <dd><code>{{ claims.name }}</code></dd>
+
+        <dt>Preferred username</dt>
+        <dd><code>{{ claims.preferred_username }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>What Django now trusts</h2>
+
+    <p>
+        Django is not trusting the browser directly. Django is trusting verified
+        claims from a signed ID token issued by Keycloak.
+    </p>
+
+    <dl class="data-list">
+        <dt><code>iss</code></dt>
+        <dd>The expected Keycloak realm issued the token.</dd>
+
+        <dt><code>aud</code></dt>
+        <dd>The token was issued for this Django OIDC client.</dd>
+
+        <dt><code>exp</code></dt>
+        <dd>The token had not expired when Django validated it.</dd>
+
+        <dt><code>nonce</code></dt>
+        <dd>The token belongs to the login request Django started.</dd>
+
+        <dt>Signature</dt>
+        <dd>The token signature verified using Keycloak's JWKS public key.</dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Raw local session claims</h2>
+
+    <div class="token-block">{{ claims_json }}</div>
+</section>
+
+<section class="card">
+    <h2>Next action</h2>
+
+    <p>
+        You can now clear Django's local session.
+    </p>
+
+    <p>
+        <a href="/oidc/logout/">Logout locally</a>
+    </p>
+</section>
+{% else %}
+<section class="card">
+    <h2>Not locally authenticated</h2>
+
+    <p class="error">
+        There are no verified OIDC claims in the local Django session.
+    </p>
+
+    <p>
+        Complete the journey first:
+    </p>
+
+    <p>
+        <a href="/oidc/discovery/">Start at discovery</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

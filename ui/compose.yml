@@ -20,6 +20,41 @@ services:
     tty: true
     stdin_open: true
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.1
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      KC_HTTP_ENABLED: ${KC_HTTP_ENABLED}
+      KC_HTTP_PORT: ${KC_HTTP_PORT}
+      KC_HOSTNAME: ${KC_HOSTNAME}
+      KC_HEALTH_ENABLED: ${KC_HEALTH_ENABLED}
+      KC_HTTP_MANAGEMENT_HEALTH_ENABLED: ${KC_HTTP_MANAGEMENT_HEALTH_ENABLED}
+      KC_HTTP_MANAGEMENT_PORT: ${KC_HTTP_MANAGEMENT_PORT}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: ${KC_HOSTNAME_BACKCHANNEL_DYNAMIC}
+    ports:
+      - "127.0.0.1:${KC_HTTP_PORT}:${KC_HTTP_PORT}"
+      - "127.0.0.1:${KC_HTTP_MANAGEMENT_PORT}:${KC_HTTP_MANAGEMENT_PORT}"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "{ printf 'HEAD /health/ready HTTP/1.0\r
+
+            \r
+
+            ' >&0; grep 'HTTP/1.0 200'; }
+            0<>/dev/tcp/localhost/${KC_HTTP_MANAGEMENT_PORT}",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
   pgadmin:
     image: dpage/pgadmin4:latest
     ports:
@@ -47,3 +82,4 @@ services:
 volumes:
   postgres_data:
   pgadmin_tmp:
+  keycloak_data:

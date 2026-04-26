@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Validate ID Token | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 5</p>
+    <h1>Validate ID token</h1>
+
+    <p>
+        Django now validates the ID token. This is the point where the demo moves
+        from simply having tokens to trusting verified identity claims.
+    </p>
+
+    <p>
+        JWKS answers: <strong>which public key verifies this token?</strong>
+    </p>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>ID token</h2>
+
+    <p>
+        This is the encoded ID token returned by Keycloak during token exchange.
+    </p>
+
+    <div class="token-block">{{ id_token }}</div>
+</section>
+
+{% if token_header %}
+<section class="card">
+    <h2>Unverified ID token header</h2>
+
+    <p>
+        Django reads this header before trusting the token so it can find the
+        signing key ID, <code>kid</code>.
+    </p>
+
+    <dl class="data-list">
+        <dt>Algorithm</dt>
+        <dd><code>{{ token_header.alg }}</code></dd>
+
+        <dt>Key ID</dt>
+        <dd><code>{{ token_header.kid }}</code></dd>
+
+        <dt>Token type</dt>
+        <dd><code>{{ token_header.typ }}</code></dd>
+    </dl>
+
+    <div class="token-block">{{ token_header_json }}</div>
+</section>
+{% endif %}
+
+{% if jwks %}
+<section class="card">
+    <h2>JWKS</h2>
+
+    <p>
+        Django loads Keycloak's JSON Web Key Set from the discovered
+        <code>jwks_uri</code>. The JWKS document contains public keys, not
+        private keys.
+    </p>
+
+    <div class="token-block">{{ jwks_json }}</div>
+</section>
+{% endif %}
+
+{% if matching_jwk %}
+<section class="card">
+    <h2>Matching JWK</h2>
+
+    <p>
+        Django selects the JWK whose <code>kid</code> matches the ID token
+        header.
+    </p>
+
+    <div class="token-block">{{ matching_jwk_json }}</div>
+</section>
+{% endif %}
+
+{% if verified_claims %}
+<section class="card">
+    <h2>Validated claims</h2>
+
+    <p>
+        The signature is valid and the important claims have passed validation.
+    </p>
+
+    <dl class="data-list">
+        <dt>Subject</dt>
+        <dd><code>{{ verified_claims.sub }}</code></dd>
+
+        <dt>Issuer</dt>
+        <dd><code>{{ verified_claims.iss }}</code></dd>
+
+        <dt>Audience</dt>
+        <dd><code>{{ verified_claims.aud }}</code></dd>
+
+        <dt>Expiry</dt>
+        <dd><code>{{ verified_claims.exp }}</code></dd>
+
+        <dt>Nonce</dt>
+        <dd><code>{{ verified_claims.nonce }}</code></dd>
+
+        <dt>Email</dt>
+        <dd><code>{{ verified_claims.email }}</code></dd>
+
+        <dt>Preferred username</dt>
+        <dd><code>{{ verified_claims.preferred_username }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Raw verified claims</h2>
+
+    <div class="token-block">{{ verified_claims_json }}</div>
+</section>
+
+<section class="card">
+    <h2>Next step</h2>
+
+    <p>
+        Django has now stored the verified claims in the local Django session.
+        The user can be treated as locally authenticated for this demo.
+    </p>
+
+    <p>
+        <a href="/oidc/me/">View local session claims</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Logged Out | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 7</p>
+    <h1>Logged out locally</h1>
+
+    <p>
+        Django has cleared its local session.
+    </p>
+
+    <dl class="data-list">
+        <dt>Had verified claims?</dt>
+        <dd><code>{{ had_claims }}</code></dd>
+
+        <dt>Had ID token?</dt>
+        <dd><code>{{ had_id_token }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Important distinction</h2>
+
+    <p>
+        This logout only clears Django's local session. It does not necessarily
+        clear the Keycloak SSO session.
+    </p>
+
+    <p>
+        If you click login again, Keycloak may not ask for Alice's password
+        because the browser may still have a valid Keycloak session.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Try it</h2>
+
+    <p>
+        <a href="/oidc/me/">Check local session claims</a>
+    </p>
+
+    <p>
+        <a href="/oidc/login/">Start login again</a>
+    </p>
+</section>
+{% endblock %}

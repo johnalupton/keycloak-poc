@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Learning demo</p>
+    <h1>Django + Keycloak OIDC Demo</h1>
+
+    <p>
+        This repo demonstrates Django acting as an OIDC client / relying party,
+        with Keycloak acting as the identity provider and authorisation server.
+    </p>
+
+    <p>
+        Django will redirect the browser to Keycloak, receive an authorisation
+        code, exchange it for tokens, validate the ID token, and create a local
+        Django session.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Demo links</h2>
+
+    <dl class="data-list">
+        <dt>Login</dt>
+        <dd><a href="/oidc/login/">Start the OIDC login flow</a></dd>
+
+        <dt>Me</dt>
+        <dd><a href="/oidc/me/">View locally stored OIDC claims</a></dd>
+
+        <dt>Logout</dt>
+        <dd><a href="/oidc/logout/">Clear the local Django session</a></dd>
+    </dl>
+</section>
+{% endblock %}

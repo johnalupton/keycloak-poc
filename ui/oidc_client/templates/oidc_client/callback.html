@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}OIDC Callback | Django + Keycloak OIDC Demo{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">Step 3</p>
+    <h1>Inspect OIDC callback</h1>
+
+    <p>
+        Keycloak has redirected the browser back to Django. This is still a
+        front-channel browser redirect.
+    </p>
+
+    <p>
+        Django now checks that the returned <code>state</code> matches the
+        <code>state</code> value stored before the browser was sent to Keycloak.
+    </p>
+
+    {% if has_error %}
+        <p class="error">
+            Keycloak returned an error:
+            <code>{{ error }}</code>
+            {{ error_description }}
+        </p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Callback validation</h2>
+
+    <dl class="data-list">
+        <dt>Has code?</dt>
+        <dd><code>{{ has_code }}</code></dd>
+
+        <dt>Returned state</dt>
+        <dd><code>{{ returned_state }}</code></dd>
+
+        <dt>Stored state</dt>
+        <dd><code>{{ stored_state }}</code></dd>
+
+        <dt>State matches?</dt>
+        <dd><code>{{ state_matches }}</code></dd>
+
+        <dt>Callback valid?</dt>
+        <dd><code>{{ callback_is_valid }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Returned parameters</h2>
+
+    <dl class="data-list">
+        <dt>Authorisation code</dt>
+        <dd><code>{{ code }}</code></dd>
+
+        <dt>Issuer</dt>
+        <dd><code>{{ returned_issuer }}</code></dd>
+
+        <dt>Keycloak session state</dt>
+        <dd><code>{{ returned_session_state }}</code></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Raw callback parameters</h2>
+
+    <div class="token-block">{{ callback_parameters_json }}</div>
+</section>
+
+{% if callback_is_valid %}
+<section class="card">
+    <h2>Next step</h2>
+
+    <p>
+        The callback is valid enough for this demo to continue. Django has stored
+        the authorisation code in the local session.
+    </p>
+
+    <p>
+        The next step is a back-channel request from Django to Keycloak's token
+        endpoint.
+    </p>
+
+    <p>
+        <a href="/oidc/token-exchange/">Exchange code for tokens</a>
+    </p>
+</section>
+{% else %}
+<section class="card">
+    <h2>Cannot continue yet</h2>
+
+    <p class="error">
+        The callback is not valid. Usually this means the state value is missing
+        or does not match the value stored in the Django session.
+    </p>
+
+    <p>
+        <a href="/oidc/login/">Start login again</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

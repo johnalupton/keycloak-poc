@@ -73,3 +73,11 @@ dshell:
 
 csu:
 	@$(DJANGO_MANAGE) createsuperuser --noinput
+
+keycloak-user-and-realm:
+	chmod +x ./scripts/keycloak/create-realm-and-user.sh
+	./scripts/keycloak/create-realm-and-user.sh
+
+keycloak-oidc-client:
+	chmod +x ./scripts/keycloak/create-oidc-client.sh
+	./scripts/keycloak/create-oidc-client.sh
