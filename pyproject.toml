@@ -1,0 +1,44 @@
+[tool.poetry]
+name = "keycloak-poc"
+version = "0.1.0"
+description = "A Django-based keycloak proof of concept"
+package-mode = false
+packages = [{ include = "ui" }]
+
+
+[build-system]
+requires = ["poetry-core>=2.3.4,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+pre-commit = "^4.5.1"
+pandas = "^3.0.1"
+
+
+[tool.black]
+line-length = 120
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | migrations
+  | __pycache__
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 120
+skip_glob = ["*/migrations/*"]
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+disallow_untyped_calls = true
+no_implicit_optional = true
+strict_equality = true

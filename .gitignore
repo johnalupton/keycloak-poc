@@ -1,0 +1,13 @@
+.venv/
+*_*cache*/
+.env*
+!.env.example
+!.env.util
+pgadmin/
+db.sqlite3
+testdata
+tmp
+cdk.out/
+.vscode/
+ui/staticfiles
+todo.md

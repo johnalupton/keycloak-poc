@@ -1,0 +1,8 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Increases the limit from the default (5) to ensure ALL updates are created
+    open-pull-requests-limit: 50
